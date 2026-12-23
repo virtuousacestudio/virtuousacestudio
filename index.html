@@ -1,0 +1,2015 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta
+    name="description"
+    content="Virtuous Ace Studio builds fast, privacy-first mobile apps, creative tools, and games. Explore VA : Album Maker."
+  />
+  <title>Virtuous Ace Studio — Mobile Apps &amp; Games</title>
+  <link rel="canonical" href="https://virtuousace.com/" />
+  <link rel="icon" type="image/png" href="assets/studio-logo.png" />
+  <style>
+    :root {
+      --bg: #070a10;
+      --bg-elevated: #0f1522;
+      --bg-card: #131a2a;
+      --text: #f5f7fb;
+      --muted: #a8b3c7;
+      --gold: #e6c676;
+      --gold-soft: #f5df9d;
+      --gold-deep: #b3842c;
+      --platinum: #d8e1ef;
+      --crimson: #7a1c24;
+      --border: rgba(230, 198, 118, 0.28);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.56);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1000px 560px at 8% -6%, rgba(230, 198, 118, 0.14), transparent 64%),
+        radial-gradient(900px 520px at 94% 8%, rgba(115, 148, 212, 0.12), transparent 62%),
+        radial-gradient(700px 420px at 50% 48%, rgba(122, 28, 36, 0.14), transparent 68%),
+        var(--bg);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(230, 198, 118, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: 0.55;
+      z-index: -1;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(16px);
+      background: rgba(7, 10, 16, 0.84);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      min-height: 70px;
+      padding: 8px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-size: 0.94rem;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+      object-fit: cover;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 22px;
+      font-size: 0.91rem;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      padding: 4px 2px;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    /* Split Hero */
+    .hero {
+      padding: 42px 0 38px;
+    }
+
+    .hero-shell {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      padding: 40px 38px;
+      background:
+        linear-gradient(145deg, rgba(23, 30, 48, 0.95), rgba(11, 15, 24, 0.97));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      --mx: 55%;
+      --my: 40%;
+    }
+
+    .hero-shell::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        520px circle at var(--mx) var(--my),
+        rgba(230, 198, 118, 0.13),
+        transparent 62%
+      );
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 34px;
+      align-items: center;
+    }
+
+    .hero-copy,
+    .hero-stage,
+    .tour-details,
+    .phone-stage,
+    .card,
+    .pillar-card,
+    .sandbox-grid > * {
+      min-width: 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(230, 198, 118, 0.08);
+      color: var(--gold);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero-copy h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      background: linear-gradient(135deg, #ffffff 12%, var(--platinum) 54%, var(--gold-soft) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy p {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 1.04rem;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.81rem;
+      color: var(--platinum);
+    }
+
+    .stat-pill span {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Hero Visual Stage */
+    .hero-stage {
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 8px 10px 18px;
+    }
+
+    .stage-backdrop {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+      transform: perspective(900px) rotateY(-5deg) rotateX(2deg);
+      transition: transform 0.35s ease;
+    }
+
+    .hero-shell:hover .stage-backdrop {
+      transform: perspective(900px) rotateY(-2deg) rotateX(1deg);
+    }
+
+    .stage-backdrop img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .stage-floating-phone {
+      position: absolute;
+      right: 4px;
+      bottom: 0;
+      width: 112px;
+      padding: 4px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, #323c52, #0c1018);
+      border: 1.5px solid rgba(230, 198, 118, 0.5);
+      box-shadow: 0 20px 38px rgba(0, 0, 0, 0.65);
+      transform: rotate(4deg);
+      transition: transform 0.35s ease;
+    }
+
+    .hero-shell:hover .stage-floating-phone {
+      transform: rotate(2deg) translateY(-4px);
+    }
+
+    .stage-floating-phone img {
+      width: 100%;
+      height: auto;
+      border-radius: 13px;
+      aspect-ratio: 9 / 20;
+      object-fit: cover;
+    }
+
+    .stage-badge-icon {
+      position: absolute;
+      left: 4px;
+      bottom: 2px;
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      border: 2px solid rgba(230, 198, 118, 0.55);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold-deep));
+      color: #14100a;
+      box-shadow: 0 8px 22px rgba(230, 198, 118, 0.2);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(230, 198, 118, 0.3);
+    }
+
+    .btn-secondary {
+      border-color: var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      background: rgba(230, 198, 118, 0.1);
+    }
+
+    /* Sections & Ornate Hairline Divider */
+    .ornate-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 6px auto 0;
+      max-width: 340px;
+      opacity: 0.55;
+    }
+
+    .ornate-divider::before,
+    .ornate-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .ornate-divider span {
+      color: var(--gold);
+      font-size: 0.72rem;
+    }
+
+    section {
+      padding: 46px 0;
+      scroll-margin-top: 84px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .section-title {
+      margin: 0 0 6px;
+      font-size: clamp(1.42rem, 2.5vw, 1.78rem);
+      letter-spacing: -0.015em;
+    }
+
+    .section-subtitle {
+      margin: 0;
+      color: var(--muted);
+      max-width: 68ch;
+    }
+
+    /* Filter Chips */
+    .filter-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .chip-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .chip-btn[aria-pressed="true"] {
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold-deep));
+      color: #14100a;
+    }
+
+    /* Portfolio Cards */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .showcase-grid.is-single {
+      grid-template-columns: minmax(0, 760px);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(230, 198, 118, 0.3);
+    }
+
+    .card[hidden] {
+      display: none;
+    }
+
+    .card-featured {
+      border-color: rgba(230, 198, 118, 0.35);
+      background:
+        radial-gradient(540px 280px at 100% 0%, rgba(122, 28, 36, 0.38), transparent 72%),
+        var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .featured-banner {
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1px solid rgba(230, 198, 118, 0.32);
+      aspect-ratio: 1024 / 500;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .featured-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .card-featured:hover .featured-banner img {
+      transform: scale(1.02);
+    }
+
+    .app-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .app-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 15px;
+      border: 1.5px solid var(--border);
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(230, 198, 118, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(230, 198, 118, 0.32);
+    }
+
+    .badge-muted {
+      background: rgba(216, 225, 239, 0.08);
+      color: var(--platinum);
+      border-color: rgba(216, 225, 239, 0.22);
+    }
+
+    .card h3 {
+      margin: 4px 0 2px;
+      font-size: 1.42rem;
+    }
+
+    .card-meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .feature-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: #dbe2ed;
+      font-size: 0.94rem;
+    }
+
+    .feature-list li {
+      margin-bottom: 7px;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .card-upcoming {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      background:
+        radial-gradient(460px 260px at 100% 0%, rgba(115, 148, 212, 0.16), transparent 70%),
+        var(--bg-card);
+    }
+
+    .mini-studio-crest {
+      width: 64px;
+      height: 64px;
+      border-radius: 15px;
+      border: 1.5px solid var(--border);
+      margin-bottom: 12px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Interactive App Tour */
+    .tour-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 326px) minmax(0, 1fr);
+      gap: 30px;
+      align-items: center;
+      background:
+        radial-gradient(500px 340px at 15% 50%, rgba(230, 198, 118, 0.08), transparent 70%),
+        var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .phone-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .phone-bezel {
+      position: relative;
+      width: min(278px, 100%);
+      padding: 11px;
+      border-radius: 34px;
+      background: linear-gradient(155deg, #39445e, #0d111a 60%, #1c2436);
+      border: 2px solid rgba(230, 198, 118, 0.42);
+      box-shadow:
+        0 28px 54px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .phone-camera-dot {
+      position: absolute;
+      top: 17px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #070a10;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .phone-screen-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: #0a0c10;
+      border-radius: 24px;
+      overflow: hidden;
+      cursor: zoom-in;
+      aspect-ratio: 9 / 20;
+    }
+
+    .phone-screen-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.2s ease, transform 0.25s ease;
+    }
+
+    .phone-screen-btn:hover img {
+      transform: scale(1.015);
+    }
+
+    .zoom-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--gold);
+      background: rgba(230, 198, 118, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .slide-counter {
+      font-size: 0.85rem;
+      color: var(--muted);
+      min-width: 58px;
+      text-align: center;
+    }
+
+    .tour-details h3 {
+      margin: 8px 0 8px;
+      font-size: 1.48rem;
+    }
+
+    .tour-details > p {
+      margin: 0 0 18px;
+      color: var(--muted);
+    }
+
+    .step-pills {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .step-pill {
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+    }
+
+    .step-pill:hover {
+      border-color: rgba(230, 198, 118, 0.4);
+    }
+
+    .step-pill strong {
+      display: block;
+      font-size: 0.88rem;
+      margin-bottom: 2px;
+    }
+
+    .step-pill span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .step-pill[aria-pressed="true"] {
+      border-color: var(--gold);
+      background: rgba(230, 198, 118, 0.12);
+    }
+
+    .step-pill[aria-pressed="true"] strong {
+      color: var(--gold);
+    }
+
+    .thumb-strip {
+      display: flex;
+      gap: 9px;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding: 2px 2px 6px;
+    }
+
+    .thumb-btn {
+      flex: 0 0 54px;
+      height: 98px;
+      padding: 0;
+      border-radius: 9px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: #0d111a;
+      cursor: pointer;
+      opacity: 0.58;
+      transition: opacity 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .thumb-btn[aria-pressed="true"],
+    .thumb-btn:hover {
+      opacity: 1;
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Interactive Live Cover Sandbox */
+    .sandbox-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 28px;
+      align-items: center;
+      background:
+        radial-gradient(480px 300px at 85% 50%, rgba(122, 28, 36, 0.18), transparent 72%),
+        var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 0.94rem;
+      font-family: inherit;
+      transition: border-color 0.15s ease;
+    }
+
+    .field input:focus {
+      border-color: var(--gold);
+    }
+
+    .control-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 0 0 7px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .template-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tpl-tab {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .tpl-tab[aria-pressed="true"] {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(230, 198, 118, 0.12);
+    }
+
+    .photo-picker-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .photo-choice {
+      width: 64px;
+      height: 44px;
+      padding: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      opacity: 0.65;
+      background: var(--bg-card);
+      transition: opacity 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .photo-choice[aria-pressed="true"],
+    .photo-choice:hover {
+      opacity: 1;
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .photo-choice img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Album Cover Mockup */
+    .album-book-wrap {
+      position: relative;
+      padding: 8px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.25));
+    }
+
+    .live-cover-frame {
+      position: relative;
+      border-radius: 14px;
+      padding: 20px;
+      aspect-ratio: 3 / 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: center;
+      border: 2px solid rgba(230, 198, 118, 0.55);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* Subtle central spine crease */
+    .live-cover-frame::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      bottom: 8px;
+      left: 50%;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+
+    .live-cover-frame[data-theme="crimson"] {
+      background: radial-gradient(circle at 30% 40%, #731822, #3b080e);
+      --cover-accent: #ebd082;
+      --cover-ink: #fdf5e7;
+    }
+
+    .live-cover-frame[data-theme="emerald"] {
+      background: radial-gradient(circle at 30% 40%, #195441, #0b2920);
+      --cover-accent: #ecd17d;
+      --cover-ink: #f7f4e8;
+    }
+
+    .live-cover-frame[data-theme="ivory"] {
+      background: radial-gradient(circle at 30% 40%, #fbf5eb, #eadfce);
+      --cover-accent: #745216;
+      --cover-ink: #2c1e16;
+      border-color: rgba(116, 82, 22, 0.55);
+    }
+
+    .live-cover-frame[data-theme="navy"] {
+      background: radial-gradient(circle at 30% 40%, #1b3154, #0d182b);
+      --cover-accent: #ecd07e;
+      --cover-ink: #f6f2ea;
+    }
+
+    .cover-photo-slot {
+      height: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--cover-accent);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+      clip-path: polygon(0 14%, 50% 0, 100% 14%, 100% 100%, 0 100%);
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    .cover-photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .cover-title-slot {
+      height: 100%;
+      border-radius: 12px;
+      border: 1.5px solid var(--cover-accent);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--cover-ink);
+    }
+
+    .cover-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cover-accent);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .cover-names {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.18rem, 2.2vw, 1.58rem);
+      line-height: 1.2;
+      color: var(--cover-accent);
+      margin: 0 0 10px;
+      word-break: break-word;
+    }
+
+    .cover-rule {
+      width: 66%;
+      height: 1px;
+      background: var(--cover-accent);
+      opacity: 0.65;
+      margin: 2px auto 10px;
+    }
+
+    .cover-meta {
+      font-size: 0.79rem;
+      opacity: 0.9;
+    }
+
+    /* Pillars Strip */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .pillar-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 22px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .pillar-card:hover {
+      border-color: var(--border);
+      transform: translateY(-2px);
+    }
+
+    .pillar-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.04rem;
+      color: var(--gold);
+    }
+
+    .pillar-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* FAQ & Support */
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    details {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 15px 18px;
+      transition: border-color 0.15s ease;
+    }
+
+    details[open] {
+      border-color: var(--border);
+    }
+
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    summary::after {
+      content: "+";
+      color: var(--gold);
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .support-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background:
+        radial-gradient(420px 240px at 90% 50%, rgba(230, 198, 118, 0.08), transparent 70%),
+        var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .support-box h2 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+    }
+
+    .support-box p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 540px;
+    }
+
+    .support-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .support-email {
+      display: inline-block;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--gold);
+      font-weight: 600;
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    .copy-status {
+      font-size: 0.85rem;
+      color: var(--gold);
+      min-height: 1.2em;
+      margin-top: 6px;
+    }
+
+    /* Lightbox Dialog */
+    dialog.lightbox {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      background: #0d111a;
+      color: var(--text);
+      max-width: min(94vw, 520px);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.82);
+    }
+
+    dialog.lightbox::backdrop {
+      background: rgba(5, 8, 14, 0.84);
+      backdrop-filter: blur(8px);
+    }
+
+    .lightbox-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .lightbox-img {
+      width: 100%;
+      max-height: 74vh;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #05070c;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 28px;
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .showcase-grid,
+      .showcase-grid.is-single,
+      .tour-layout,
+      .sandbox-grid,
+      .pillars-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero {
+        padding: 26px 0 28px;
+      }
+      .hero-shell {
+        padding: 26px 20px;
+      }
+      .stage-backdrop {
+        transform: none;
+      }
+      .stage-floating-phone {
+        right: 6px;
+        bottom: 0;
+        width: 86px;
+      }
+      .stage-badge-icon {
+        left: 6px;
+        bottom: 0;
+        width: 46px;
+        height: 46px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        padding: 0 16px;
+      }
+      .tour-layout,
+      .sandbox-grid,
+      .card,
+      .support-box {
+        padding: 20px 16px;
+      }
+      .nav-links {
+        gap: 10px 14px;
+        font-size: 0.85rem;
+      }
+      .step-pills,
+      .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .live-cover-frame {
+        grid-template-columns: minmax(0, 1fr);
+        aspect-ratio: auto;
+      }
+      .live-cover-frame::before {
+        display: none;
+      }
+      .cover-photo-slot {
+        height: 195px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="#top" aria-label="Virtuous Ace Studio home">
+        <img
+          class="brand-logo"
+          src="assets/studio-logo.png"
+          alt="Virtuous Ace Studio logo"
+          width="38"
+          height="38"
+        />
+        <span>VIRTUOUS ACE STUDIO</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#apps">Portfolio</a>
+        <a href="#showcase">App Tour</a>
+        <a href="#sandbox">Live Preview</a>
+        <a href="#support">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-shell" id="heroCard">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="eyebrow">Independent Software &amp; Game Studio</div>
+              <h1>Thoughtful Mobile Apps, Creative Tools &amp; Games.</h1>
+              <p>
+                Virtuous Ace Studio designs fast, privacy-first Android apps and upcoming mobile games—crafted
+                with crisp touch controls, local-first storage, and honest pricing.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#showcase">Interactive App Tour</a>
+                <a class="btn btn-secondary" href="#sandbox">Try Cover Preview</a>
+              </div>
+              <div class="stat-strip">
+                <div class="stat-pill"><span>100%</span> Offline Privacy</div>
+                <div class="stat-pill"><span>250 DPI</span> Lab Print PDFs</div>
+                <div class="stat-pill"><span>0</span> Ads &amp; Trackers</div>
+              </div>
+            </div>
+
+            <div class="hero-stage" aria-hidden="true">
+              <div class="stage-backdrop">
+                <img
+                  src="assets/studio-banner.jpg"
+                  alt=""
+                  width="4096"
+                  height="2304"
+                />
+              </div>
+              <img
+                class="stage-badge-icon"
+                src="assets/app-icon.png"
+                alt=""
+                width="60"
+                height="60"
+              />
+              <div class="stage-floating-phone">
+                <img src="assets/screen-cover.png" alt="" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ornate-divider" aria-hidden="true"><span>&#9670;</span></div>
+
+    <section id="apps" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Studio Portfolio</h2>
+            <p class="section-subtitle">
+              Browse our flagship photography &amp; print tool alongside upcoming mobile games.
+            </p>
+          </div>
+          <div class="filter-group" role="group" aria-label="Filter portfolio">
+            <button type="button" class="chip-btn" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="chip-btn" data-filter="app" aria-pressed="false">Creative Apps</button>
+            <button type="button" class="chip-btn" data-filter="game" aria-pressed="false">Games &amp; Roadmap</button>
+          </div>
+        </div>
+
+        <div class="showcase-grid">
+          <article class="card card-featured" data-category="app">
+            <div class="featured-banner">
+              <img
+                src="assets/feature-banner.png"
+                alt="VA : Album Maker — Indian Wedding Albums &amp; Print-Ready PDF Studio"
+                width="1024"
+                height="500"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="app-identity">
+              <img
+                class="app-icon"
+                src="assets/app-icon.png"
+                alt="VA : Album Maker app icon"
+                width="62"
+                height="62"
+                loading="lazy"
+              />
+              <div>
+                <span class="badge">Flagship Release &bull; Photography</span>
+                <h3>VA : Album Maker</h3>
+                <p class="card-meta"><code>com.virtuousace.albummaker</code></p>
+              </div>
+            </div>
+
+            <p class="card-meta">
+              Turn personal wedding photo folders into print-ready Karizma 36&times;12 albums directly on your phone—with zero server uploads.
+            </p>
+
+            <ul class="feature-list">
+              <li>Folder-smart grouping for Bride, Groom, Parents, Mehndi, Haldi, Ceremony &amp; Reception.</li>
+              <li>7 autofilled Indian wedding templates + sharp vector cultural border motifs.</li>
+              <li>Canva-like spread editing with drag, precision nudge arrows, Center, rotate &amp; pinch-zoom.</li>
+              <li>Unlimited free 150 DPI proof PDFs and crisp 250 DPI unwatermarked lab print PDFs.</li>
+            </ul>
+
+            <div class="card-actions">
+              <a
+                class="btn btn-primary"
+                href="https://play.google.com/store/apps/details?id=com.virtuousace.albummaker"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Get on Google Play
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="https://virtuousacestudio.github.io/virtuous-ace-studio-legal/va-album-maker_privacy_policy.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Privacy Policy
+              </a>
+            </div>
+          </article>
+
+          <aside class="card card-upcoming" data-category="game">
+            <div>
+              <div class="featured-banner" style="margin-bottom: 18px;">
+                <img
+                  src="assets/studio-banner.jpg"
+                  alt="Virtuous Ace Studio — Apps and Games"
+                  width="4096"
+                  height="2304"
+                  loading="lazy"
+                />
+              </div>
+              <div class="app-identity">
+                <img
+                  class="mini-studio-crest"
+                  style="margin-bottom: 0;"
+                  src="assets/studio-logo.png"
+                  alt="Virtuous Ace Studio emblem"
+                  width="64"
+                  height="64"
+                  loading="lazy"
+                />
+                <div>
+                  <span class="badge badge-muted">In Development &bull; Games</span>
+                  <h3>Next From Virtuous Ace</h3>
+                </div>
+              </div>
+              <p class="card-meta" style="margin-top: 14px;">
+                Alongside creative mobile utilities, our studio is crafting original Android games and lightweight everyday apps.
+              </p>
+              <ul class="feature-list">
+                <li><strong>Mobile Games:</strong> Crisp 60fps casual &amp; arcade titles without invasive ad spam.</li>
+                <li><strong>Design Utilities:</strong> Fast offline-capable tools for creators and small businesses.</li>
+                <li><strong>One Studio Standard:</strong> Compact downloads, offline reliability, transparent pricing.</li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-secondary" href="#support">Join Closed Testing</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="showcase" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Interactive App Walkthrough</h2>
+            <p class="section-subtitle">
+              Click any step below or tap the phone screen to inspect full-resolution captures.
+            </p>
+          </div>
+        </div>
+
+        <div class="tour-layout">
+          <div class="phone-stage">
+            <div class="phone-bezel">
+              <div class="phone-camera-dot" aria-hidden="true"></div>
+              <button
+                type="button"
+                class="phone-screen-btn"
+                id="openLightboxBtn"
+                aria-label="Zoom current app screenshot"
+              >
+                <img
+                  id="activePhoneImg"
+                  src="assets/screen-home.png"
+                  alt="VA : Album Maker home screen showing saved Meera and Rohan album"
+                />
+              </button>
+            </div>
+            <span class="zoom-hint">Tap screen to zoom</span>
+            <div class="carousel-controls">
+              <button type="button" class="icon-btn" id="prevSlideBtn" aria-label="Previous screenshot">&larr;</button>
+              <span class="slide-counter" id="slideCounter">1 / 8</span>
+              <button type="button" class="icon-btn" id="nextSlideBtn" aria-label="Next screenshot">&rarr;</button>
+            </div>
+          </div>
+
+          <div class="tour-details">
+            <span class="badge" id="activeSlideTag">Step 1 &bull; Project Library</span>
+            <h3 id="activeSlideTitle">Saved Albums &amp; Quick Start</h3>
+            <p id="activeSlideDesc">
+              Start from any folder on your phone or load the built-in Indian wedding showcase, with projects saved safely offline.
+            </p>
+
+            <div class="step-pills" role="group" aria-label="App feature highlights" id="stepPills"></div>
+            <div class="thumb-strip" role="group" aria-label="Screenshot thumbnails" id="thumbStrip"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sandbox" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Try Live Cover Autofill</h2>
+            <p class="section-subtitle">
+              Customize couple details, switch cultural themes, and swap sample wedding photos live.
+            </p>
+          </div>
+        </div>
+
+        <div class="sandbox-grid">
+          <div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="brideInput">Bride Name</label>
+                <input id="brideInput" type="text" value="Meera" maxlength="24" />
+              </div>
+              <div class="field">
+                <label for="groomInput">Groom Name</label>
+                <input id="groomInput" type="text" value="Rohan" maxlength="24" />
+              </div>
+              <div class="field">
+                <label for="dateInput">Wedding Date</label>
+                <input id="dateInput" type="text" value="Dec 2026" maxlength="24" />
+              </div>
+              <div class="field">
+                <label for="cityInput">City / Venue</label>
+                <input id="cityInput" type="text" value="Udaipur" maxlength="24" />
+              </div>
+            </div>
+
+            <p class="control-label">Template Palette</p>
+            <div class="template-tabs" role="group" aria-label="Choose template theme">
+              <button type="button" class="tpl-tab" data-theme="crimson" data-subtitle="SHUBH VIVAH" aria-pressed="true">Royal Rajwada</button>
+              <button type="button" class="tpl-tab" data-theme="emerald" data-subtitle="ANAND KARAJ" aria-pressed="false">Anand Karaj</button>
+              <button type="button" class="tpl-tab" data-theme="ivory" data-subtitle="BOTANICAL STORY" aria-pressed="false">Botanical Ivory</button>
+              <button type="button" class="tpl-tab" data-theme="navy" data-subtitle="SHUBHO BIBAHO" aria-pressed="false">Bengali Utsav</button>
+            </div>
+
+            <p class="control-label">Sample Photo</p>
+            <div class="photo-picker-strip" role="group" aria-label="Choose sample wedding photo" id="samplePhotoStrip">
+              <button type="button" class="photo-choice" data-photo="assets/couple-sample.jpg" aria-label="Palace Couple Portrait" aria-pressed="true">
+                <img src="assets/couple-sample.jpg" alt="" aria-hidden="true" loading="lazy" />
+              </button>
+              <button type="button" class="photo-choice" data-photo="assets/sample-bride.jpg" aria-label="Bridal Jharokha Portrait" aria-pressed="false">
+                <img src="assets/sample-bride.jpg" alt="" aria-hidden="true" loading="lazy" />
+              </button>
+              <button type="button" class="photo-choice" data-photo="assets/sample-haldi.jpg" aria-label="Haldi Celebration" aria-pressed="false">
+                <img src="assets/sample-haldi.jpg" alt="" aria-hidden="true" loading="lazy" />
+              </button>
+              <button type="button" class="photo-choice" data-photo="assets/sample-mandap.jpg" aria-label="Mandap Pheras Ceremony" aria-pressed="false">
+                <img src="assets/sample-mandap.jpg" alt="" aria-hidden="true" loading="lazy" />
+              </button>
+            </div>
+          </div>
+
+          <div class="album-book-wrap">
+            <div class="live-cover-frame" id="liveCoverFrame" data-theme="crimson">
+              <div class="cover-photo-slot">
+                <img
+                  id="sandboxCoverPhoto"
+                  src="assets/couple-sample.jpg"
+                  alt="Couple portrait preview inside album cover frame"
+                  width="720"
+                  height="405"
+                  loading="lazy"
+                />
+              </div>
+              <div class="cover-title-slot">
+                <div class="cover-tag" id="coverTag">SHUBH VIVAH</div>
+                <h3 class="cover-names" id="coverNames">Meera &amp; Rohan</h3>
+                <div class="cover-rule" aria-hidden="true"></div>
+                <div class="cover-meta" id="coverMeta">Dec 2026 &bull; Udaipur</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pillars" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Studio Standards</h2>
+            <p class="section-subtitle">How Virtuous Ace Studio builds every release.</p>
+          </div>
+        </div>
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <h3>Local-First Privacy</h3>
+            <p>Your photos and files stay on your phone—zero account sign-ins, zero hidden uploads.</p>
+          </div>
+          <div class="pillar-card">
+            <h3>Crafted Performance</h3>
+            <p>Smooth touch gestures, atomic crash-safe storage, and lean download sizes on real phones.</p>
+          </div>
+          <div class="pillar-card">
+            <h3>Fair Unlocks</h3>
+            <p>Preview complete albums freely before choosing a ₹49 single pass or ₹499 Lifetime Pro.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Quick Answers</h2>
+            <p class="section-subtitle">Everything you should know before downloading.</p>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details open>
+            <summary>Are my wedding photos uploaded to any cloud server?</summary>
+            <p>
+              No. VA : Album Maker scans folders, caches thumbnails, edits spreads, and renders PDFs 100% locally on your Android device.
+            </p>
+          </details>
+          <details>
+            <summary>What if I uninstall or change phones after buying Lifetime Pro?</summary>
+            <p>
+              Lifetime Pro and Regional Template Packs are linked to your Google Play account—simply tap Restore Purchases on reinstall to unlock them automatically.
+            </p>
+          </details>
+          <details>
+            <summary>Can I preview the complete album before paying anything?</summary>
+            <p>
+              Yes. You can import photos, edit every spread, and generate unlimited 150 DPI proof PDFs free before unlocking 250 DPI lab-print PDFs.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" class="reveal">
+      <div class="container">
+        <div class="support-box">
+          <div>
+            <h2>Support &amp; Studio Contact</h2>
+            <p>
+              Need help restoring a purchase, sharing feedback, or joining closed testing for upcoming Virtuous Ace Studio apps &amp; games?
+            </p>
+            <div class="copy-status" id="copyStatus" aria-live="polite"></div>
+          </div>
+          <div class="support-actions">
+            <a class="support-email" href="mailto:virtuousacestudio.support@gmail.com">
+              virtuousacestudio.support@gmail.com
+            </a>
+            <button type="button" class="btn btn-secondary" id="copyEmailBtn">
+              Copy
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 Virtuous Ace Studio. All rights reserved.</span>
+      <div class="footer-links">
+        <a
+          href="https://virtuousacestudio.github.io/virtuous-ace-studio-legal/va-album-maker_privacy_policy.html"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          VA : Album Maker Privacy Policy
+        </a>
+        <a href="mailto:virtuousacestudio.support@gmail.com">virtuousacestudio.support@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightboxDialog" aria-labelledby="lightboxTitle">
+    <div class="lightbox-top">
+      <strong id="lightboxTitle">Screen Preview</strong>
+      <div class="carousel-controls">
+        <button type="button" class="icon-btn" id="lbPrevBtn" aria-label="Previous zoomed screenshot">&larr;</button>
+        <button type="button" class="icon-btn" id="lbNextBtn" aria-label="Next zoomed screenshot">&rarr;</button>
+        <button type="button" class="icon-btn" id="closeLightboxBtn" aria-label="Close preview">&times;</button>
+      </div>
+    </div>
+    <img class="lightbox-img" id="lightboxImg" src="assets/screen-home.png" alt="Full-size app screenshot" />
+  </dialog>
+
+  <script>
+    (() => {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Hero interactive pointer glow
+      const heroCard = document.getElementById("heroCard");
+      if (heroCard && !reducedMotion) {
+        heroCard.addEventListener("pointermove", (e) => {
+          const r = heroCard.getBoundingClientRect();
+          heroCard.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+          heroCard.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+        });
+      }
+
+      // Smooth scroll-reveal (never leave anchor-jumped or scrolled sections invisible)
+      const revealEls = [...document.querySelectorAll(".reveal")];
+      function revealVisibleNow() {
+        const vh = window.innerHeight || document.documentElement.clientHeight || 900;
+        revealEls.forEach((el) => {
+          if (el.classList.contains("is-visible")) return;
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= vh + 120) {
+            el.classList.add("is-visible");
+          }
+        });
+      }
+      if (!reducedMotion && "IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0, rootMargin: "120px 0px" }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+        revealVisibleNow();
+        window.addEventListener("hashchange", () => setTimeout(revealVisibleNow, 50), { passive: true });
+        setTimeout(() => revealEls.forEach((el) => el.classList.add("is-visible")), 650);
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      }
+
+      // Portfolio category filter
+      const showcaseGrid = document.querySelector(".showcase-grid");
+      const filterButtons = document.querySelectorAll("[data-filter]");
+      const portfolioCards = document.querySelectorAll("[data-category]");
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.filter;
+          filterButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          let visibleCount = 0;
+          portfolioCards.forEach((card) => {
+            const hide = target !== "all" && card.dataset.category !== target;
+            card.hidden = hide;
+            if (!hide) visibleCount++;
+          });
+          if (showcaseGrid) {
+            showcaseGrid.classList.toggle("is-single", visibleCount === 1);
+          }
+        });
+      });
+
+      // Interactive screenshot tour
+      const slides = [
+        {
+          src: "assets/screen-home.png",
+          tag: "Step 1 • Project Library",
+          short: "Saved Albums",
+          sub: "Instant offline access",
+          title: "Saved Albums & Quick Start",
+          desc: "Import any wedding folder directly from your phone or explore sample albums—stored locally on your device."
+        },
+        {
+          src: "assets/screen-templates.png",
+          tag: "Step 2 • Live Autofill",
+          short: "Templates",
+          sub: "Autofilled covers",
+          title: "Couple Details & Live Templates",
+          desc: "Enter Bride, Groom, date & venue once—7 curated Indian wedding templates preview your details live."
+        },
+        {
+          src: "assets/screen-organizer.png",
+          tag: "Step 3 • Photo Organizer",
+          short: "Organizer",
+          sub: "Smart sections",
+          title: "Auto-Tagged Wedding Sections",
+          desc: "Photos from Bride, Groom, Mehndi, Haldi, Ceremony & Reception folders organize cleanly into spreads."
+        },
+        {
+          src: "assets/screen-cover.png",
+          tag: "Step 4 • Front Cover Editor",
+          short: "Front Cover",
+          sub: "Jharokha + Foil",
+          title: "Jharokha Front Cover Styling",
+          desc: "Drag photos freely or use floating Move, Rotate & Center controls with real bleed/margin guides."
+        },
+        {
+          src: "assets/screen-editor.png",
+          tag: "Step 5 • Karizma 36×12",
+          short: "Spread Editor",
+          sub: "3:1 panoramic",
+          title: "Canva-Style Panoramic Spreads",
+          desc: "Pinch-zoom spreads cleanly, nudge frames pixel-by-pixel, swap slots, or pan inside frames."
+        },
+        {
+          src: "assets/screen-styles.png",
+          tag: "Step 6 • Styles & Layouts",
+          short: "Style Swap",
+          sub: "Colors & grids",
+          title: "Instant Palette & Layout Swapper",
+          desc: "Switch all spreads between Royal Crimson, Emerald Heritage, or Botanical Ivory with one tap."
+        },
+        {
+          src: "assets/screen-export.png",
+          tag: "Step 7 • PDF Export",
+          short: "PDF Export",
+          sub: "150 & 250 DPI",
+          title: "Print-Ready PDF Rendering",
+          desc: "Generate unlimited free 150 DPI proof PDFs or 250 DPI Karizma print-shop files offline."
+        },
+        {
+          src: "assets/screen-unlock.png",
+          tag: "Step 8 • Fair Unlocks",
+          short: "Pro Unlock",
+          sub: "₹49 or Lifetime",
+          title: "Single Album or Lifetime Pro",
+          desc: "Pay only ₹49 for one wedding album or ₹499 once for unlimited albums and every regional pack."
+        }
+      ];
+
+      let activeIndex = 0;
+      const activeImg = document.getElementById("activePhoneImg");
+      const slideCounter = document.getElementById("slideCounter");
+      const activeTag = document.getElementById("activeSlideTag");
+      const activeTitle = document.getElementById("activeSlideTitle");
+      const activeDesc = document.getElementById("activeSlideDesc");
+      const pillsWrap = document.getElementById("stepPills");
+      const thumbsWrap = document.getElementById("thumbStrip");
+      const lightbox = document.getElementById("lightboxDialog");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxTitle = document.getElementById("lightboxTitle");
+      const prevSlideBtn = document.getElementById("prevSlideBtn");
+      const nextSlideBtn = document.getElementById("nextSlideBtn");
+      const lbPrevBtn = document.getElementById("lbPrevBtn");
+      const lbNextBtn = document.getElementById("lbNextBtn");
+      const openLightboxBtn = document.getElementById("openLightboxBtn");
+      const closeLightboxBtn = document.getElementById("closeLightboxBtn");
+
+      if (pillsWrap && thumbsWrap && activeImg && slideCounter && activeTag && activeTitle && activeDesc) {
+        slides.forEach((s, idx) => {
+          const pill = document.createElement("button");
+          pill.type = "button";
+          pill.className = "step-pill";
+          pill.setAttribute("aria-pressed", String(idx === 0));
+          const st = document.createElement("strong");
+          st.textContent = s.short;
+          const sp = document.createElement("span");
+          sp.textContent = s.sub;
+          pill.append(st, sp);
+          pill.addEventListener("click", () => setSlide(idx));
+          pillsWrap.appendChild(pill);
+
+          const thumb = document.createElement("button");
+          thumb.type = "button";
+          thumb.className = "thumb-btn";
+          thumb.setAttribute("aria-label", s.title);
+          thumb.setAttribute("aria-pressed", String(idx === 0));
+          const tImg = document.createElement("img");
+          tImg.src = s.src;
+          tImg.alt = "";
+          tImg.setAttribute("aria-hidden", "true");
+          tImg.loading = "lazy";
+          thumb.appendChild(tImg);
+          thumb.addEventListener("click", () => setSlide(idx));
+          thumbsWrap.appendChild(thumb);
+        });
+      }
+
+      function setSlide(nextIdx) {
+        activeIndex = (nextIdx + slides.length) % slides.length;
+        const s = slides[activeIndex];
+        if (activeImg) {
+          activeImg.src = s.src;
+          activeImg.alt = s.title;
+        }
+        if (slideCounter) slideCounter.textContent = `${activeIndex + 1} / ${slides.length}`;
+        if (activeTag) activeTag.textContent = s.tag;
+        if (activeTitle) activeTitle.textContent = s.title;
+        if (activeDesc) activeDesc.textContent = s.desc;
+        if (lightboxImg) {
+          lightboxImg.src = s.src;
+          lightboxImg.alt = s.title;
+        }
+        if (lightboxTitle) lightboxTitle.textContent = s.title;
+
+        if (pillsWrap) {
+          [...pillsWrap.children].forEach((el, i) =>
+            el.setAttribute("aria-pressed", String(i === activeIndex))
+          );
+        }
+        if (thumbsWrap) {
+          [...thumbsWrap.children].forEach((el, i) =>
+            el.setAttribute("aria-pressed", String(i === activeIndex))
+          );
+        }
+      }
+
+      prevSlideBtn?.addEventListener("click", () => setSlide(activeIndex - 1));
+      nextSlideBtn?.addEventListener("click", () => setSlide(activeIndex + 1));
+      lbPrevBtn?.addEventListener("click", () => setSlide(activeIndex - 1));
+      lbNextBtn?.addEventListener("click", () => setSlide(activeIndex + 1));
+      openLightboxBtn?.addEventListener("click", () => {
+        setSlide(activeIndex);
+        if (typeof lightbox?.showModal === "function") {
+          lightbox.showModal();
+        }
+      });
+      closeLightboxBtn?.addEventListener("click", () => lightbox?.close?.());
+      lightbox?.addEventListener("click", (e) => {
+        if (e.target !== lightbox || e.detail === 0) return;
+        const rect = lightbox.getBoundingClientRect();
+        const outside =
+          e.clientX < rect.left ||
+          e.clientX > rect.right ||
+          e.clientY < rect.top ||
+          e.clientY > rect.bottom;
+        if (outside) lightbox.close();
+      });
+
+      // Live Cover Autofill Sandbox (textContent-only updates)
+      const brideInput = document.getElementById("brideInput");
+      const groomInput = document.getElementById("groomInput");
+      const dateInput = document.getElementById("dateInput");
+      const cityInput = document.getElementById("cityInput");
+      const coverFrame = document.getElementById("liveCoverFrame");
+      const coverTag = document.getElementById("coverTag");
+      const coverNames = document.getElementById("coverNames");
+      const coverMeta = document.getElementById("coverMeta");
+      const sandboxCoverPhoto = document.getElementById("sandboxCoverPhoto");
+      const templateTabs = document.querySelectorAll(".tpl-tab");
+      const photoChoices = document.querySelectorAll(".photo-choice");
+
+      function updateCoverPreview() {
+        if (!coverNames || !coverMeta) return;
+        const bride = brideInput?.value.trim() || "Bride";
+        const groom = groomInput?.value.trim() || "Groom";
+        const date = dateInput?.value.trim() || "";
+        const city = cityInput?.value.trim() || "";
+        coverNames.textContent = `${bride} & ${groom}`;
+        coverMeta.textContent = [date, city].filter(Boolean).join(" • ") || "Wedding Celebration";
+      }
+
+      [brideInput, groomInput, dateInput, cityInput].forEach((input) =>
+        input?.addEventListener("input", updateCoverPreview)
+      );
+
+      templateTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          templateTabs.forEach((t) => t.setAttribute("aria-pressed", String(t === tab)));
+          if (coverFrame) coverFrame.dataset.theme = tab.dataset.theme || "crimson";
+          if (coverTag) coverTag.textContent = tab.dataset.subtitle || "";
+        });
+      });
+
+      photoChoices.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          photoChoices.forEach((p) => p.setAttribute("aria-pressed", String(p === btn)));
+          if (sandboxCoverPhoto && btn.dataset.photo) {
+            sandboxCoverPhoto.src = btn.dataset.photo;
+          }
+        });
+      });
+
+      // Copy email button
+      const copyBtn = document.getElementById("copyEmailBtn");
+      const copyStatus = document.getElementById("copyStatus");
+      copyBtn?.addEventListener("click", async () => {
+        const email = "virtuousacestudio.support@gmail.com";
+        try {
+          await navigator.clipboard.writeText(email);
+          if (copyStatus) copyStatus.textContent = `Copied ${email} to clipboard.`;
+        } catch {
+          if (copyStatus) copyStatus.textContent = `Support email: ${email}`;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
